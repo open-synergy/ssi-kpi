@@ -823,6 +823,18 @@ msgid "Font awesome icon e.g. fa-tasks"
 msgstr ""
 
 #. module: ssi_kpi
+#: model:ir.model.fields,help:ssi_kpi.field_kpi_department__note
+#: model:ir.model.fields,help:ssi_kpi.field_kpi_department_appraisal__note
+#: model:ir.model.fields,help:ssi_kpi.field_kpi_employee__note
+#: model:ir.model.fields,help:ssi_kpi.field_kpi_employee_appraisal__note
+#: model:ir.model.fields,help:ssi_kpi.field_mixin_kpi__note
+#: model:ir.model.fields,help:ssi_kpi.field_mixin_kpi_appraisal__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr ""
+
+#. module: ssi_kpi
 #: model_terms:ir.ui.view,arch_db:ssi_kpi.kpi_department_line_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_kpi.kpi_employee_line_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_kpi.kpi_template_line_view_form
@@ -1552,6 +1564,21 @@ msgid "One or more user appraisal has been done"
 msgstr ""
 
 #. module: ssi_kpi
+#: model:ir.model.fields,help:ssi_kpi.field_kpi_department__company_partner_id
+#: model:ir.model.fields,help:ssi_kpi.field_kpi_department_appraisal__company_partner_id
+#: model:ir.model.fields,help:ssi_kpi.field_kpi_employee__company_partner_id
+#: model:ir.model.fields,help:ssi_kpi.field_kpi_employee_appraisal__company_partner_id
+#: model:ir.model.fields,help:ssi_kpi.field_mixin_kpi__company_partner_id
+#: model:ir.model.fields,help:ssi_kpi.field_mixin_kpi_appraisal__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
+
+#. module: ssi_kpi
 #: model:ir.model.fields,field_description:ssi_kpi.field_kpi_department__policy_template_id
 #: model:ir.model.fields,field_description:ssi_kpi.field_kpi_department_appraisal__policy_template_id
 #: model:ir.model.fields,field_description:ssi_kpi.field_kpi_employee__policy_template_id
@@ -2119,6 +2146,24 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_kpi.field_mixin_kpi_appraisal_line__weight
 #: model:ir.model.fields,field_description:ssi_kpi.field_mixin_kpi_line__weight
 msgid "Weight(%)"
+msgstr ""
+
+#. module: ssi_kpi
+#: model:ir.model.fields,help:ssi_kpi.field_kpi_department__state
+#: model:ir.model.fields,help:ssi_kpi.field_kpi_department_appraisal__state
+#: model:ir.model.fields,help:ssi_kpi.field_kpi_department_appraisal_line__state
+#: model:ir.model.fields,help:ssi_kpi.field_kpi_employee__state
+#: model:ir.model.fields,help:ssi_kpi.field_kpi_employee_appraisal__state
+#: model:ir.model.fields,help:ssi_kpi.field_kpi_employee_appraisal_line__state
+#: model:ir.model.fields,help:ssi_kpi.field_mixin_kpi__state
+#: model:ir.model.fields,help:ssi_kpi.field_mixin_kpi_appraisal__state
+#: model:ir.model.fields,help:ssi_kpi.field_mixin_kpi_appraisal_line__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
 msgstr ""
 
 #. module: ssi_kpi
