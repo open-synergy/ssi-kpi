@@ -1,6 +1,6 @@
 # Create KPI for Employee
 
-> **Module:** ssi_kpi_operating_unit\
+> **Module:** `ssi_kpi_operating_unit`\
 > **Extends:** ssi_kpi — model `kpi.employee`, aksi `01-create`
 
 ## Additional Fields
