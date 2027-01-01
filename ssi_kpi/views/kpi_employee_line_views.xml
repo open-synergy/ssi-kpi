@@ -53,11 +53,11 @@
                             <label
                                 for="use_realization_limit"
                                 string="Limit"
-                                attrs="{'invisible': [('use_realization_limit', '&lt;&gt;', True)]}"
+                                attrs="{'invisible': [('use_realization_limit', '!=', True)]}"
                             />
                             <div
                                 class="d-flex"
-                                attrs="{'invisible': [('use_realization_limit', '&lt;&gt;', True)]}"
+                                attrs="{'invisible': [('use_realization_limit', '!=', True)]}"
                             >
                                 <field
                                     name="min_realization_limit"
@@ -78,11 +78,11 @@
                             <label
                                 for="use_score_limit"
                                 string="Limit"
-                                attrs="{'invisible': [('use_score_limit', '&lt;&gt;', True)]}"
+                                attrs="{'invisible': [('use_score_limit', '!=', True)]}"
                             />
                             <div
                                 class="d-flex"
-                                attrs="{'invisible': [('use_score_limit', '&lt;&gt;', True)]}"
+                                attrs="{'invisible': [('use_score_limit', '!=', True)]}"
                             >
                                 <field
                                     name="min_score_limit"
@@ -97,29 +97,32 @@
                                 />
                             </div>
                         </group>
-                        <field
-                            name="score_range_ids"
-                            attrs="{'invisible': [('score_method', '&lt;&gt;', 'range')]}"
-                        >
-                            <tree editable="top">
-                                <field name="min_value" />
-                                <field name="max_value" />
-                                <field name="score" />
-                            </tree>
-                            <form>
-                                <group>
-                                    <field name="min_value" />
-                                    <field name="max_value" />
-                                    <field name="score" />
-                                </group>
-                            </form>
-                        </field>
                     </group>
                     <notebook>
                         <page
+                            name="score_range"
+                            string="Score Ranges"
+                            attrs="{'invisible': [('score_method', '!=', 'range')]}"
+                        >
+                            <field name="score_range_ids">
+                                <tree editable="top">
+                                    <field name="min_value" />
+                                    <field name="max_value" />
+                                    <field name="score" />
+                                </tree>
+                                <form>
+                                    <group>
+                                        <field name="min_value" />
+                                        <field name="max_value" />
+                                        <field name="score" />
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page
                             name="python"
                             string="Python"
-                            attrs="{'invisible': [('realization_method', '&lt;&gt;', 'python')]}"
+                            attrs="{'invisible': [('realization_method', '!=', 'python')]}"
                         >
                             <field
                                 name="python_code"

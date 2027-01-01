@@ -1,6 +1,6 @@
 # Confirm KPI for Department
 
-> **Module:** ssi_kpi\
+> **Module:** `ssi_kpi`\
 > **Model:** `kpi.department`\
 > **Menu:** Human Resource > KPI > Departments\
 > **Actor:** user in group KPI Department — User\
