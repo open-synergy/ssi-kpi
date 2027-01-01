@@ -1,6 +1,6 @@
 # Reject KPI for Employee
 
-> **Module:** ssi_kpi\
+> **Module:** `ssi_kpi`\
 > **Model:** `kpi.employee`\
 > **Menu:** Human Resource > KPI > Employees\
 > **Actor:** user in group KPI Employee — Validator, registered as the pending approver\

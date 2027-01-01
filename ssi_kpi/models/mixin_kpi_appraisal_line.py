@@ -1,7 +1,8 @@
 # Copyright 2025 OpenSynergy Indonesia
 # Copyright 2025 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
-from odoo import fields, models
+from odoo import api, fields, models
+from odoo.osv import expression
 
 
 class MixinKpiAppraisalLine(models.AbstractModel):
@@ -79,6 +80,52 @@ class MixinKpiAppraisalLine(models.AbstractModel):
         string="State",
         related="kpi_appraisal_id.state",
     )
+
+    def name_get(self):
+        """Build the display name from the appraisal and the KPI item.
+
+        :return: list of ``(id, "<document> - <item>")`` tuples
+        """
+        result = []
+        for record in self:
+            name = "%s - %s" % (
+                record.kpi_appraisal_id.name or "/",
+                record.kpi_item_id.name or "",
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search by appraisal name or KPI item name.
+
+        An empty ``name`` or a negative operator falls back to the
+        default implementation.
+
+        :param name: text typed by the user
+        :param args: extra search domain
+        :param operator: comparison operator applied to ``name``
+        :param limit: maximum number of ids to return
+        :param name_get_uid: user used to check access rights
+        :return: list of matching record ids
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = [
+            "|",
+            ("kpi_appraisal_id.name", operator, name),
+            ("kpi_line_id.kpi_item_id.name", operator, name),
+        ]
+        domain = expression.AND([domain, args or []])
+        return self._search(domain, limit=limit, access_rights_uid=name_get_uid)
 
     def _check_realization_limit(self):
         """Check whether ``realization`` breaches the line's limits.

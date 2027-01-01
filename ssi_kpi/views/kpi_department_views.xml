@@ -77,7 +77,7 @@
                             type="object"
                             class="oe_highlight"
                             style="margin-right:4px"
-                            attrs="{'invisible': [('state','&lt;&gt;','open')]}"
+                            attrs="{'invisible': [('state','!=','open')]}"
                         />
                     <button
                             name="action_populate_kpi"
@@ -85,7 +85,7 @@
                             type="object"
                             class="oe_highlight"
                             style="margin-right:4px"
-                            attrs="{'invisible': [('state','&lt;&gt;','draft')]}"
+                            attrs="{'invisible': [('state','!=','draft')]}"
                         />
                     <group>
                         <field name="kpi_template_id" />

@@ -149,8 +149,9 @@ class MixinKpiAppraisal(models.AbstractModel):
         self.ensure_one()
         for line in self.line_ids:
             if line._check_realization_limit():
-                error_message = _(
-                    """
+                error_message = (
+                    _(
+                        """
                 Context: Realization Limit
                 KPI Item: %s
                 Realization Value: %s
@@ -158,6 +159,7 @@ class MixinKpiAppraisal(models.AbstractModel):
                 Problem: Realization value is out of range
                 Solution: Please change the value of realization
                 """
+                    )
                     % (
                         line.kpi_item_id.name,
                         line.realization,

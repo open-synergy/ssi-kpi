@@ -113,7 +113,7 @@
                                 name="python_code"
                                 colspan="4"
                                 widget="ace"
-                                attrs="{'invisible': [('appraisal_selection_method', '&lt;&gt;', 'use_python')]}"
+                                attrs="{'invisible': [('appraisal_selection_method', '!=', 'use_python')]}"
                             />
                     </group>
                 </page>

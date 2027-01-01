@@ -96,6 +96,7 @@ class MixinKpi(models.AbstractModel):
         policy_field = [
             "confirm_ok",
             "approve_ok",
+            "open_ok",
             "done_ok",
             "terminate_ok",
             "cancel_ok",
@@ -316,8 +317,7 @@ class MixinKpi(models.AbstractModel):
                 if "user" in result:
                     list_user += result["user"]
                 else:
-                    msg_err = "No User defines on python code"
-                    raise UserError(_(msg_err))
+                    raise UserError(_("No User defines on python code"))
         return list(set(list_user))
 
     def _get_localdict(self):
@@ -346,8 +346,7 @@ class MixinKpi(models.AbstractModel):
             )
             result = localdict
         except Exception:
-            msg_err = "Error when execute python code"
-            raise UserError(_(msg_err))
+            raise UserError(_("Error when execute python code"))
 
         return result
 
@@ -461,13 +460,15 @@ class MixinKpi(models.AbstractModel):
         """
         for record in self.sudo():
             if not record._check_overlap():
-                error_message = _(
-                    """
+                error_message = (
+                    _(
+                        """
                 Context: Constrains
                 Database ID: %s
                 Problem: There are other KPI that overlap
                 Solution: Change date start and date end
                 """
+                    )
                     % (record.id)
                 )
                 raise UserError(error_message)
