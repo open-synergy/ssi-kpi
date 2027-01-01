@@ -760,6 +760,12 @@ msgid ""
 msgstr ""
 
 #. module: ssi_kpi
+#: code:addons/ssi_kpi/models/mixin_kpi.py:0
+#, python-format
+msgid "Error when execute python code"
+msgstr ""
+
+#. module: ssi_kpi
 #: model:ir.model.fields,field_description:ssi_kpi.field_kpi_department_line__final_score
 #: model:ir.model.fields,field_description:ssi_kpi.field_kpi_employee_line__final_score
 #: model:ir.model.fields,field_description:ssi_kpi.field_mixin_kpi_line__final_score
@@ -1474,6 +1480,12 @@ msgid "Next Approvals"
 msgstr ""
 
 #. module: ssi_kpi
+#: code:addons/ssi_kpi/models/mixin_kpi.py:0
+#, python-format
+msgid "No User defines on python code"
+msgstr ""
+
+#. module: ssi_kpi
 #: model:ir.model.fields,field_description:ssi_kpi.field_kpi_department__note
 #: model:ir.model.fields,field_description:ssi_kpi.field_kpi_department_appraisal__note
 #: model:ir.model.fields,field_description:ssi_kpi.field_kpi_employee__note
@@ -1787,6 +1799,9 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ssi_kpi.selection__kpi_employee_line__score_method__range
 #: model:ir.model.fields.selection,name:ssi_kpi.selection__kpi_template_line__score_method__range
 #: model:ir.model.fields.selection,name:ssi_kpi.selection__mixin_kpi_line__score_method__range
+#: model_terms:ir.ui.view,arch_db:ssi_kpi.kpi_department_line_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_kpi.kpi_employee_line_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_kpi.kpi_template_line_view_form
 msgid "Score Ranges"
 msgstr ""
 
